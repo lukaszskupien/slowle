@@ -1,0 +1,101 @@
+
+/*Układ strony*/
+body{
+    
+    background-color: #F5F5F5;
+}
+
+#gra
+{
+    margin: 70px auto 0 auto;
+    display: flex;
+    flex-direction: column ;
+    align-items: center;
+    width: 100%;
+    gap: 30px; 
+
+}
+#plansza{
+    
+    display: flex;
+    flex-direction: column ;
+    align-items: center;
+    gap: 5px;
+    width: 70%;
+    height: 400px;
+}
+
+.row{
+    
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+}
+
+/*Style dla kafelków klawiatury*/
+#klawiatura
+{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    
+}
+.row_klawiatura
+{
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    gap:5px;
+}
+button
+{
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 60px;
+    background-color: #d3d6da;
+    font-weight: 500;
+    font-size: 1.8rem;
+    border-radius: 5px;
+    border: 0;
+}
+
+.not_appear{
+background-color: #787C7E;
+}
+
+.appears{
+background-color:#C9B458;
+}
+.good_place{
+background-color: #6AAA64;
+}
+
+/*Style dla kafelków Hasła*/
+.box{
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 50px;
+    height: 50px;
+    border: 2px solid lightgray;
+    font-family: Arial, Helvetica, sans-serif;
+    text-transform: uppercase;
+    font-size: 1.8rem;
+
+}
+.box.empty
+{
+    background-color: #787C7E;
+}
+.box.wrong
+{
+    background-color: #C9B458;
+}
+.box.right
+{
+    background-color: #6AAA64;
+}
