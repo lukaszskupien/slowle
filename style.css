@@ -1,14 +1,7 @@
 
 /*Układ strony*/
 body{
-    
     background-color: #F5F5F5;
-}
-#page
-{
-    display: flex;
-    flex-direction: row;
-
 }
 #gra
 {
@@ -36,21 +29,56 @@ body{
     gap: 5px;
 }
 header{
+    position: relative;
+    justify-content: center;
+    display: flex;
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     text-align: center;
-
+    align-items: top;
+}
+#hint_button
+{
+    background-color: transparent;
+    position: absolute;   
+    right: 20px;
+    height: 42px;
+    width: 45px;
+}
+#menu_button
+{
+    background-color: transparent;
+    position: absolute;   
+    left: 20px;
+    height: 40px;
+    width: 40px;
 }
 #nawigacja
 {
+    top: 15%;
+    height: 100%;
+    width: 70px;
+    /* left: -15px;  */
+    position: absolute;
     margin-top:30px;
     width: 100px;
+    padding-bottom: 200px;
+}
+footer{
+    position: absolute;
+    top: 50%;
+}
+a
+{
+    text-decoration: none;
+    color: black;
 }
 nav
 {
+    
     font-size: 1.2rem;
     display: flex;
     flex-direction: column;
-    gap: 30px;
+    gap: 60px;
 }
 
 /*Style dla kafelków klawiatury*/
@@ -75,8 +103,8 @@ button
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 60px;
-    width: 60px;
+    height: 45px;
+    width: 45px;
     background-color: #d3d6da;
     font-weight: 500;
     font-size: 1.4rem;
