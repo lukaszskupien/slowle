@@ -2,6 +2,7 @@
 /*Układ strony*/
 body{
     background-color: #F5F5F5;
+    
 }
 #gra
 {
@@ -54,21 +55,22 @@ header{
 }
 #nawigacja
 {
-    top: 15%;
-    height: 100%;
+    flex-direction: column;
+    display: flex;
+    height: auto;
     width: 70px;
     /* left: -15px;  */
     position: absolute;
-    margin-top:30px;
+    margin-top: 50px; /* trochę przestrzeni od góry i dołu */
     width: 100px;
-    padding-bottom: 200px;
+    gap: 400px;
 }
 footer{
-    position: absolute;
-    top: 50%;
+    text-align: center;
 }
 a
 {
+    text-align: center;
     text-decoration: none;
     color: black;
 }
@@ -115,19 +117,22 @@ button
 {
     width: auto;
 }
-#bksp{
+#backspace{
     width: auto;
 }
 
 .not_appear{
 background-color: #787C7E;
+color: white;
 }
 
 .appears{
 background-color:#C9B458;
+color: white;
 }
 .good_place{
 background-color: #6AAA64;
+color:white;
 }
 
 /*Style dla kafelków Hasła*/
@@ -147,12 +152,15 @@ background-color: #6AAA64;
 .box.empty
 {
     background-color: #787C7E;
+    color: white;
 }
 .box.wrong
 {
+    color: white;
     background-color: #C9B458;
 }
 .box.right
 {
+    color: white;
     background-color: #6AAA64;
 }
