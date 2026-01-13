@@ -83,6 +83,12 @@ let plansza = document.getElementById("plansza");
 const matrix = plansza.getElementsByClassName("row");
 let targetWord = "";
 
+///
+
+
+
+
+
 // obsługa klawiatury
 const buttons = document.querySelectorAll("#klawiatura button");
 buttons.forEach(button =>{ 
