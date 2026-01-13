@@ -7,6 +7,12 @@ const litery = "aąbcćdeęfghijklłmnńoópqrsśtuvwxyzźż";
 let plansza = document.getElementById("plansza");
 const matrix = plansza.getElementsByClassName("row");
 
+///
+
+
+
+
+
 // obsługa klawiatury
 const buttons = document.querySelectorAll("#klawiatura button");
 buttons.forEach(button =>{ 
