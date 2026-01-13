@@ -164,3 +164,18 @@ color:white;
     color: white;
     background-color: #6AAA64;
 }
+
+#klawiatura button.right {
+    background-color: #6AAA64;
+    color: white;
+}
+
+#klawiatura button.wrong {
+    background-color: #C9B458;
+    color: white;
+}
+
+#klawiatura button.empty {
+    background-color: #787C7E;
+    color: white;
+}
