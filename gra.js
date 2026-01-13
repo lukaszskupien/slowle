@@ -96,8 +96,8 @@ buttons.forEach(button =>{
             console.log(button.textContent);
             if(button.id)
                 update_key(button.id);
-            else
-                update_key(button.textContent);
+            // else
+            //     update_key(button.textContent);
         })
     });
 document.addEventListener("keydown",function(event){
