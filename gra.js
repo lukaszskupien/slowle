@@ -81,13 +81,10 @@ const hasla = [
 const litery = "aąbcćdeęfghijklłmnńoópqrsśtuvwxyzźż";
 let plansza = document.getElementById("plansza");
 const matrix = plansza.getElementsByClassName("row");
+
 let targetWord = "";
-
-///
-
-
-
-
+setTargetWord();
+console.log(targetWord);
 
 // obsługa klawiatury
 const buttons = document.querySelectorAll("#klawiatura button");
@@ -96,48 +93,90 @@ buttons.forEach(button =>{
             console.log(button.textContent);
             if(button.id)
                 update_key(button.id);
-            // else
-            //     update_key(button.textContent);
         })
     });
 document.addEventListener("keydown",function(event){
    
     update_key(event.key);
 });
+
+// panel podpowiedzi
+document.getElementById("hint_button").addEventListener("click", () => {
+    document.getElementById("hintPanel").classList.remove("hidden");
+    document.getElementById("overlay").classList.remove("hidden");
+});
+
+document.getElementById("closePanel").addEventListener("click", () => {
+    document.getElementById("hintPanel").classList.add("hidden");
+    document.getElementById("overlay").classList.add("hidden");
+});
+document.getElementById("basic-hint").addEventListener("click",() =>
+{
+    document.getElementById("hintPanel").classList.add("hidden");
+    document.getElementById("overlay").classList.add("hidden");
+    get_hint_basic();
+
+})
+document.getElementById("advanced-hint").addEventListener("click",() =>
+{
+    document.getElementById("hintPanel").classList.add("hidden");
+    document.getElementById("overlay").classList.add("hidden");
+    get_hint_advanced();
+});
+
+//----functions
 function update_key(key){
+    row = matrix[currentRow];
+    col = row.getElementsByClassName("box")[currentCol];
+
+    console.log(is_filled());
+    console.log(currentCol);
+    console.log(key);
+    
+
     key = key.toLowerCase();
-    if(currentCol <5 && litery.includes(key))
+    if(  litery.includes(key) )
     {
-        row = matrix[currentRow];
-        col = row.getElementsByClassName("box")[currentCol];
-        col.textContent = key;
+        col.textContent = key
         currentCol++;
-        //console.log("Naciśnięty klawisz:", key);
+        
     }
-    else if ( currentCol == 5 && key == "enter") {
-        //console.log("Sprawdź słowo");
+    else if ( is_filled() && key == "enter" ) {
+        
         if(check_word()){
         feedback();
-
-        if (targetWord == getCurrentGuess())
+        if (targetWord == getCurrentGuess()){
+            playWaveAnimation(row);
+            setTimeout(() => {
             endGame();
+            }, 1100); // czeka 2 sekundy
+
+        }
         else if (currentRow == 5)
             endGame();
 
         currentRow++;
         currentCol = 0;
     }
-
     }
-    else if (currentCol > 0 && key == "backspace")
+    else if ( currentCol > 0 && key == "backspace" )
     {
-        row = matrix[currentRow];
         col = row.getElementsByClassName("box")[currentCol-1];
         col.textContent = '';
         currentCol--;
-        console.log("bak")
     }
 };
+
+function is_filled()
+{
+    const boxes = matrix[currentRow].getElementsByClassName("box");
+    for (let i = 0; i < boxes.length; i++) {
+        if (boxes[i].textContent.trim() === "") {
+            return false;
+        }
+    }
+    return true;
+}
 
 function check_word()
 {
@@ -151,24 +190,64 @@ function check_word()
     return slowa.includes(slowo);
 }
 
-function is_correct()
-{
-
-}
 
 function update_class(guzik,klasa){ //przyjmuje jeden guzik i jaką klasę ma dodać, żeby działało i dla klawiatury i dla planszy
     guzik.classList.remove("right", "wrong", "empty")
     guzik.classList.add(klasa);
 } 
-    
+
+
 function setTargetWord()
 {
     index = Math.floor(Math.random() * hasla.length);
     targetWord = hasla[index].toLowerCase();
 }
 
-setTargetWord();
+function get_hint_basic()
+{
+    let targetWordCopy = targetWord.split("");
+    console.log(targetWordCopy);
+    const not_guessed = [];
+    
+    for (let i = 0; i < 5; i++) {
+            let letter = document.getElementById(targetWordCopy[i]); 
+            if( letter.classList.contains('right') || letter.classList.contains('wrong')) continue;
+            not_guessed.push(letter);
 
+    }
+    
+    index = Math.floor(Math.random() * not_guessed.length);
+    update_class(not_guessed[index],'wrong');
+    console.log(not_guessed[index]);
+
+}
+
+function get_hint_advanced()
+{
+
+    let targetWordCopy = targetWord.split("");
+    console.log(targetWordCopy);
+    const not_guessed = [];
+    const j = []; // pomocniczy index do zapamiętania na którym miejsu w słowie znajduje się nieodganidnite
+    
+    for (let i = 0; i < 5; i++) {
+            let letter = document.getElementById(targetWordCopy[i]); 
+            if(letter.classList.contains('right')) continue;
+            not_guessed.push(letter);
+            j.push(i);
+    }
+    
+    index = Math.floor(Math.random() * not_guessed.length);
+    console.log(index);
+    console.log(not_guessed[index]);
+    update_class(not_guessed[index],'right');
+    
+    row = matrix[currentRow];
+    col = row.getElementsByClassName("box")[ j[index] ];
+    col.textContent = not_guessed[index].textContent.toLocaleLowerCase();
+    // update_class(col,'right');
+    
+}
 function feedback()
 {
     const row = matrix[currentRow];
@@ -224,4 +303,15 @@ function getCurrentGuess()
         guess += tiles[i].textContent.toLowerCase();
     }
     return guess;
+}
+
+function playWaveAnimation(rowElement) {
+    const boxes = rowElement.querySelectorAll(".box");
+
+    boxes.forEach((box, index) => {
+        setTimeout(() => {
+            box.classList.add("wave");
+
+        }, index * 100); // opóźnienie = fala
+    });
 }
