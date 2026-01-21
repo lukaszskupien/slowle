@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Słowle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<div id="overlay" class="hidden"></div>
+
+<div id="hintPanel" class="panel hidden">
+    <button class="close-btn" id="closePanel">×</button>
+    <h2>Wybierz rodzaj podpowiedzi</h2>
+    <div class="options">
+        <button class="hint-btn" id="basic-hint">Podpowiedz literkę</button>
+        <button class="hint-btn" id="advanced-hint">Wstaw literkę</button>
+    </div>
+</div>
+<div id="training-panel" class="panel hidden">
+    <h2>Koniec gry!</h2>
+    <button class="close-btn" id="closeTrening">×</button>
+    <p id="rezultat"></p>
+    <button id="panel-btn">
+        Losuj!
+    </button>
+</div>
+
+        <div id="nawigacja">
+            <nav>
+                <a href=#>Jak grać?</a>
+                <a href="Trenuj.html">Trenuj!</a>
+                <a href="landingPage.html">Dzienne wyzwanie</a>
+            </nav>
+
+            <footer>
+                statystki i ustawienia
+            </footer>
+
+        </div>
+        <header>
+            <button id="menu_button" ><img width = "60%" height="50%" src="hamburger-button-computer-icons-menu-clip-art-menu-d61701f9c6eb726b2534cb2ca9181312.png" alt="menu"></button>
+            <h1>Słowle</h1>
+            <button id="hint_button"><img src="full-m2H7G6b1K9d3H7i8.png" alt="hint" width = "100%" height="100%" ></button>
+        </header>
+    <div id="gra">
+       
+        <!-- plansza- kafelki hasła  -->
+        <div id="plansza"> 
+            <div class="row">
+                <div class="box"></div>
+                <div class="box"></div>
+                <div class="box"></div>
+                <div class="box"></div>
+                <div class="box"></div>
+            </div>
+
+            <div class="row">
+                <div class="box"></div>
+                <div class="box"></div>
+                <div class="box"></div>
+                <div class="box"></div>
+                <div class="box"></div>
+            </div>
+
+            <div class="row">
+                <div class="box"></div>
+                <div class="box"></div>
+                <div class="box"></div>
+                <div class="box"></div>
+                <div class="box"></div>
+            </div>
+
+            <div class="row">
+                <div class="box"></div>
+                <div class="box"></div>
+                <div class="box"></div>
+                <div class="box"></div>
+                <div class="box"></div>
+            </div>
+
+            <div class="row">
+                <div class="box"></div>
+                <div class="box"></div>
+                <div class="box"></div>
+                <div class="box"></div>
+                <div class="box"></div>
+            </div>
+
+            <div class="row">
+                <div class="box"></div>
+                <div class="box"></div>
+                <div class="box"></div>
+                <div class="box"></div>
+                <div class="box"></div>
+            </div>
+        </div>
+
+<div id="klawiatura">
+    <div id="first_row" class="row_klawiatura">
+        <button id="ą" class="klawiatura_button">Ą</button>
+        <button id="ć" class="klawiatura_button">Ć</button>
+        <button id="ę" class="klawiatura_button">Ę</button>
+        <button id="ł" class="klawiatura_button">Ł</button>
+        <button id="ó" class="klawiatura_button">Ó</button>
+        <button id="ś" class="klawiatura_button">Ś</button>
+        <button id="ń" class="klawiatura_button">Ń</button>
+        <button id="ż" class="klawiatura_button">Ż</button>
+        <button id="ź" class="klawiatura_button">Ź</button>
+    </div>
+
+    <div id="second_row" class="row_klawiatura">
+        <button id="q" class="klawiatura_button">Q</button>
+        <button id="w" class="klawiatura_button">W</button>
+        <button id="e" class="klawiatura_button">E</button>
+        <button id="r" class="klawiatura_button">R</button>
+        <button id="t" class="klawiatura_button">T</button>
+        <button id="y" class="klawiatura_button">Y</button>
+        <button id="u" class="klawiatura_button">U</button>
+        <button id="i" class="klawiatura_button">I</button>
+        <button id="o" class="klawiatura_button">O</button>
+        <button id="p" class="klawiatura_button">P</button>
+    </div>
+
+    <div id="third_row" class="row_klawiatura">
+        <button id="a" class="klawiatura_button">A</button>
+        <button id="s" class="klawiatura_button">S</button>
+        <button id="d" class="klawiatura_button">D</button>
+        <button id="f" class="klawiatura_button">F</button>
+        <button id="g" class="klawiatura_button">G</button>
+        <button id="h" class="klawiatura_button">H</button>
+        <button id="j" class="klawiatura_button">J</button>
+        <button id="k" class="klawiatura_button">K</button>
+        <button id="l" class="klawiatura_button">L</button>
+    </div>
+
+    <div id="fourth_row" class="row_klawiatura">
+        <button id="enter" class="klawiatura_button">ENTER</button>
+        <button id="z" class="klawiatura_button">Z</button>
+        <button id="x" class="klawiatura_button">X</button>
+        <button id="c" class="klawiatura_button">C</button>
+        <button id="v" class="klawiatura_button">V</button>
+        <button id="b" class="klawiatura_button">B</button>
+        <button id="n" class="klawiatura_button">N</button>
+        <button id="m" class="klawiatura_button">M</button>
+        <button id="backspace" class="klawiatura_button">BKSP</button>
+    </div>
+</div>
+        
+    </div>
+    </div>
+     <script src="gra.js"></script>
+<script>
+Trening = true;
+startTraining();
+</script>
+</body>
+</html>

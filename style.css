@@ -123,8 +123,6 @@ nav
     width: auto;
 }
 
-
-
 /*Style dla kafelków Hasła*/
 .box{
     
@@ -181,6 +179,7 @@ nav
     padding: 20px;
     border-radius: 10px;
     box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    z-index: 1;
 }
 .hidden {
     display: none;
@@ -208,17 +207,34 @@ nav
 }
 .hint-btn {
     flex: 1;
+    font-size: 15px;
     padding: 10px;
-    border: 1px solid #ccc;
-    background: #f5f5f5;
-    border-radius: 6px;
-    
+    border: none;
+    border-radius: 8px;
+    color: white;
+}
+#basic-hint
+{
+    background: #C9B458;
+}
+#advanced-hint
+{
+    background: #6AAA64;
 }
 button
 {
     cursor: pointer;
 }
+#panel-btn {
 
+    margin-top: 18px;
+    padding: 10px 18px;
+    font-size: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #6AAA64;
+    color: white;
+}
 @keyframes wave {
     0% {
         transform: translateY(0);
@@ -233,8 +249,29 @@ button
         transform: translateY(0);
     }
 }
+@keyframes pop {
+ 
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);     
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.pop{
+    animation: pop 0.5s ease;
+}
 
 .box.wave {
     animation: wave 0.6s ease;
 }
 
+@media only screen and (max-width: 400px) 
+{
+   
+
+}
