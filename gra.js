@@ -103,6 +103,7 @@ document.addEventListener("keydown",function(event){
 
 
 //panel trening 
+if(Trening){
     document.getElementById("closeTrening").addEventListener("click", () => {
     document.getElementById("training-panel").classList.add("hidden");
     document.getElementById("overlay").classList.add("hidden");
@@ -112,7 +113,7 @@ document.addEventListener("keydown",function(event){
     document.getElementById("training-panel").classList.add("hidden");
     document.getElementById("overlay").classList.add("hidden");
  });
-
+}
 // panel podpowiedzi
 document.getElementById("hint_button").addEventListener("click", () => {
     document.getElementById("hintPanel").classList.remove("hidden");
@@ -136,6 +137,7 @@ document.getElementById("advanced-hint").addEventListener("click",() =>
     document.getElementById("overlay").classList.add("hidden");
     get_hint_advanced();
 });
+
 
 //----functions
 function update_key(key){
@@ -236,9 +238,9 @@ function daysSinceStart() {
     return Math.floor(diffTime / (1000 * 60 * 60 * 24));
 }
 function setDailyTargetWord() {
-    let days = daysSinceStart();
-    let random = seededRandom(days);
-    let index = Math.floor(random * hasla.length);
+    const days = daysSinceStart();
+    const random = seededRandom(days);
+    const index = Math.floor(random * hasla.length);
     targetWord = hasla[index].toLowerCase();
     console.log(targetWord);
 }
