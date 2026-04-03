@@ -16,7 +16,6 @@
 1. Clone the repository:
    ```bash
    git clone https://github.com/lukaszskupien/slowle.git
-   ## How to Run
 
 - Open `landingPage.html` in your web browser
 - Start playing and test the game
