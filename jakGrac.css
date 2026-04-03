@@ -1,0 +1,333 @@
+
+/*Układ strony*/
+body{
+    margin: 0;
+    padding: 0;
+    height: 100dvh;
+    overflow: hidden;
+    background-color: #F5F5F5;
+    display: flex;
+    flex-direction: column;
+    gap: 40px; 
+    
+}
+#gra
+{
+    display: flex;
+    flex-direction: column ;
+    align-items: center;
+    width: 100%;
+    /* gap: 10px;  */
+
+}
+#plansza{
+    
+    display: flex;
+    flex-direction: column ;
+    align-items: center;
+    gap: 5px;
+    width: 70%;
+    height: 400px;
+}
+
+.row{
+    
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+}
+header{
+    position: relative;
+    justify-content: center;
+    display: flex;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    text-align: center;
+    align-items: top;
+    z-index: 1;
+}
+#nav-wrapper {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    z-index: 1000;
+}
+
+#nav-handle {
+    position: fixed;       
+    
+    z-index: 1101;         
+    background: transparent;
+    color: #111;
+    border: none;
+    font-size: 26px;
+    padding: 12px 16px;
+    cursor: pointer;
+}
+
+#nav-panel {
+    padding-top: 40px;
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 100vh;
+    background: #fff;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.15);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+}
+
+#nav-wrapper.open #nav-panel {
+    transform: translateX(0);
+}
+a
+{
+    text-align: center;
+    text-decoration: none;
+    color: black;
+}
+
+#nav-panel nav a {
+    display: block;
+    font-size: 1.1rem;
+
+    letter-spacing: 0.2px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    text-align: left;
+}
+
+#nav-panel nav a:hover {
+    background: #f5f5f5;
+}
+#nav-panel nav
+{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/*Style dla kafelków klawiatury*/
+#klawiatura
+{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    
+}
+.row_klawiatura
+{
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    gap:5px;
+}
+.klawiatura_button
+{
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 45px;
+    width: 45px;
+    background-color: #d3d6da;
+    font-weight: 500;
+    font-size: 1.4rem;
+    border-radius: 5px;
+    border: 0;
+}
+#enter
+{
+    width: auto;
+}
+#backspace{
+    width: auto;
+}
+
+/*Style dla kafelków Hasła*/
+.box{
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 50px;
+    height: 50px;
+    border: 2px solid lightgray;
+    font-family: Arial, Helvetica, sans-serif;
+    text-transform: uppercase;
+    font-size: 1.8rem;
+
+}
+.box.empty
+{
+    background-color: #787C7E;
+    color: white;
+}
+.box.wrong
+{
+    color: white;
+    background-color: #C9B458;
+}
+.box.right
+{
+    color: white;
+    background-color: #6AAA64;
+}
+
+#klawiatura button.right {
+    background-color: #6AAA64;
+    color: white;
+}
+
+#klawiatura button.wrong {
+    background-color: #C9B458;
+    color: white;
+}
+
+#klawiatura button.empty {
+    background-color: #787C7E;
+    color: white;
+}
+
+.hidden {
+    display: none;
+}
+
+.close-btn {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    border: none;
+    background: none;
+    font-size: 22px;
+}
+
+
+.options
+{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+
+}
+.hint-btn {
+    flex: 1;
+    font-size: 15px;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+}
+#basic-hint
+{
+    background: #C9B458;
+}
+#advanced-hint
+{
+    background: #6AAA64;
+}
+button
+{
+    cursor: pointer;
+}
+#panel-btn {
+
+    margin-top: 18px;
+    padding: 10px 18px;
+    font-size: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #6AAA64;
+    color: white;
+}
+@keyframes wave {
+    0% {
+        transform: translateY(0);
+    }
+    30% {
+        transform: translateY(-12px);
+    }
+    60% {
+        transform: translateY(0);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+@keyframes pop {
+ 
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);     
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.pop{
+    animation: pop 0.5s ease;
+}
+
+.box.wave {
+    animation: wave 0.6s ease;
+}
+.slider {
+    position: relative;
+    width: 90vw;
+    max-width: 500px;
+    aspect-ratio: 6/10;
+    margin: auto;
+    overflow: hidden;
+}
+.slide {
+    display: none;
+    text-align: center;
+}
+
+.slide img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    max-height: 65vh;
+}
+
+.slide.active {
+    display: block;
+}
+
+.slider button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    background: white;
+    border: 1px solid gray;
+    cursor: pointer;
+}
+
+#prev { left: 5px; }
+#next { right: 5px; }
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.4rem;
+    }
+
+    .slider {
+        width: 100vw;
+        max-width: none;
+    }
+
+    #prev, #next {
+        font-size: 16px;
+    }
+
+    .slide img {
+        max-height: 50vh;
+    }
+}

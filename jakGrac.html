@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Słowle</title>
+    <link rel="stylesheet" href="jakGrac.css">
+</head>
+<body>
+            
+<div id="nav-wrapper">
+    <button id="nav-handle">☰</button>
+    <div id="nav-panel">
+        <nav>
+            <a href="jakGrac.html">Jak grać?</a>
+            <a href="Trenuj.html">Trenuj!</a>
+            <a href="landingPage.html">Dzienne wyzwanie</a>
+        </nav>
+    </div>
+</div>
+
+
+        <header>
+            <h1>Słowle</h1>
+        </header>
+        
+
+<div class="slider">
+    <div class="slide active">
+        <img src="screens/img1.png">
+        <p>Celem gry jest odgadnięcie pięcioliterowego słowa. Masz na to 6 szans. Można wpisywać tylko realnie istniejące polskie słowa. Gra nie przyjmie przypadkowego ciągu liter (np. "AAAAA"). Przewiń dalej, żeby zobaczyć przykładową rozgrywkę.  
+        </p>
+    </div>
+    <div class="slide">
+        <img src="screens/img2.png">
+        <p>Po wpisaniu słowa "WROTA" litera "W" podświetla się na żółto. Oznacza to, że "W" występuje w zgadywanym wyrazie ale jest na złym miejscu. Litery "R", "O" i "T" podświetlone zostały na szaro, co oznacza że liter tych nie ma w szukanym wyrazie. Na końcu mamy podświetloną na zielono literę "A". Zielone podświetlenie mówi nam, że litera znajduje się w szukanym wyrazie i jest na odpowiednim miejscu.</p>
+    </div>
+    <div class="slide">
+        <img src="screens/img3.png">
+        <p>Po wpisaniu słowa "BARWA" dowiadujemy się, że liter "B", "A", "R" nie ma w zgadywanym wyrazie, z kolei literę "W" udało nam się już umieścić we właściwym miejscu.</p>
+    </div>
+
+    <div class="slide">
+        <img src="screens/img4.png">
+        <p>Potrzebujemy kolejnych wskazówek co do liter w haśle. Wpisując słowo "FELGI" (zauważ, że skorzystaliśmy z wcześniej nie używanych liter) wykluczamy wszystkie litery w tym słowie w kontekście odgadywanego hasła.</p>
+    </div>
+
+    <div class="slide">
+        <img src="screens/img5.png">
+        <p>Kolejne słowo "MŁYNY" daje nam informacje, że "Ł" i "Y" znajdują się w haśle, ale akurat nie w tych miejscach w których wpisaliśmy je w wyrazie "MŁYNY". Dodatkowo zobacz, że druga litera "Y" (na końcu) jest zaznaczona na szaro, daje nam to informacje, że wyrazie szukanym mamy tylko jedno "Y". Jesteś w stanie już odgadnąć hasło?</p>
+    </div>
+
+    <div class="slide">
+        <img src="screens/img6.png">
+        <p>Po chwili wytężonego myślenia zgadujemy poprawne słowo "ŁYŻWA". Udało nam się ukończyć grę w pięciu słowach. Oczywiście im mniej słów będzie potrzebynch do zgadnięcia hasła tym lepiej. Powodzenia! </p>
+    </div>
+
+    <button id="prev">◀</button>
+    <button id="next">▶</button>
+
+    <script src="jakGrac.js"></script>
+</body>
+</html>

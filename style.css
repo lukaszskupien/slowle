@@ -1,0 +1,372 @@
+
+/*Układ strony*/
+body{
+    margin: 0;
+    padding: 0;
+    height: 100dvh;
+    overflow: hidden;
+    background-color: #F5F5F5;
+    display: flex;
+    flex-direction: column;
+    gap: 40px; 
+    
+}
+#gra
+{
+    display: flex;
+    flex-direction: column ;
+    align-items: center;
+    width: 100%;
+    /* gap: 10px;  */
+
+}
+#plansza{
+    
+    display: flex;
+    flex-direction: column ;
+    align-items: center;
+    gap: 5px;
+    width: 70%;
+    height: 400px;
+}
+.row{
+    transform-style: preserve-3d;
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+}
+header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 20px;
+    height: 60px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    position: relative; 
+}
+header h1 {
+    font-size: 1.8rem;
+    margin: 0;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+#nav-wrapper {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    z-index: 1000;
+}
+
+#nav-handle {
+    position: fixed;       
+    
+    z-index: 1101;         
+    background: transparent;
+    color: #111;
+    border: none;
+    font-size: 26px;
+    padding: 12px 16px;
+    cursor: pointer;
+}
+
+#nav-panel {
+    padding-top: 40px;
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 100vh;
+    background: #fff;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.15);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+}
+
+#nav-wrapper.open #nav-panel {
+    transform: translateX(0);
+}
+a
+{
+    text-align: center;
+    text-decoration: none;
+    color: black;
+}
+#nav-panel nav a {
+    display: block;
+    font-size: 1.1rem;
+
+    letter-spacing: 0.2px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    text-align: left;
+}
+#nav-panel nav a:hover {
+    background: #f5f5f5;
+}
+#nav-panel nav
+{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+#hint_button {
+    background: none;
+    border: none;
+    height: 40px;
+    width: 40px;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+/*Style dla kafelków klawiatury*/
+#klawiatura
+{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    
+}
+.row_klawiatura
+{
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    gap:5px;
+}
+.klawiatura_button
+{
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 45px;
+    width: 45px;
+    background-color: #d3d6da;
+    font-weight: 500;
+    font-size: 1.4rem;
+    border-radius: 5px;
+    border: 0;
+}
+#enter
+{
+    width: auto;
+}
+#backspace{
+    width: auto;
+}
+
+/*Style dla kafelków Hasła*/
+.box{
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 50px;
+    height: 50px;
+    border: 2px solid lightgray;
+    font-family: Arial, Helvetica, sans-serif;
+    text-transform: uppercase;
+    font-size: 1.8rem;
+
+}
+.box.empty
+{
+    background-color: #787C7E;
+    color: white;
+}
+.box.wrong
+{
+    color: white;
+    background-color: #C9B458;
+}
+.box.right
+{
+    color: white;
+    background-color: #6AAA64;
+}
+
+#klawiatura button.right {
+    background-color: #6AAA64;
+    color: white;
+}
+
+#klawiatura button.wrong {
+    background-color: #C9B458;
+    color: white;
+}
+
+#klawiatura button.empty {
+    background-color: #787C7E;
+    color: white;
+}
+
+
+.panel {
+    position: fixed;
+    top: 20%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    width: 300px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    z-index: 100;
+}
+.hidden {
+    display: none;
+}
+
+.close-btn {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    border: none;
+    background: none;
+    font-size: 22px;
+}
+#overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 2;
+}
+.options
+{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+
+}
+.hint-btn {
+    flex: 1;
+    font-size: 15px;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+}
+
+#hint_button img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#basic-hint
+{
+    background: #C9B458;
+}
+#advanced-hint
+{
+    background: #6AAA64;
+}
+button
+{
+    cursor: pointer;
+}
+#panel-btn {
+
+    margin-top: 18px;
+    padding: 10px 18px;
+    font-size: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #6AAA64;
+    color: white;
+}
+
+#training-panel {
+    z-index: 9999;
+    position: fixed;
+}
+
+
+@keyframes wave {
+    0% {
+        transform: translateY(0);
+    }
+    30% {
+        transform: translateY(-12px);
+    }
+    60% {
+        transform: translateY(0);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+@keyframes pop {
+ 
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);     
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+@keyframes check {
+    from {
+        transform: rotateX(-90deg);
+    }
+    to {
+        transform: rotateX(0deg);
+    }
+}
+
+.pop{
+    animation: pop 0.5s ease;
+}
+
+.box.wave {
+    animation: wave 0.6s ease;
+}
+.check{
+    animation: check 0.5s ease-in-out forwards;
+}
+@media only screen and (max-width: 500px) {
+
+    header h1 {
+        font-size: 1.6rem;
+    }
+    
+     #klawiatura {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        gap: 3px;
+    }
+
+    .row_klawiatura {
+        justify-content: space-between; 
+        gap: 3px;
+    }
+    .klawiatura_button {
+        flex: 1;          
+        height: 50px;     
+        font-size: 1rem;  
+    }
+    #enter, #backspace {
+        flex: 1.2;       
+    }
+    .panel {
+        width: 60%;
+        top: 30%;
+    }
+    .options {
+        flex-direction: column;
+    }
+
+}
